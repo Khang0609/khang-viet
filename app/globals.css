@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  /* Backgrounds & Surfaces */
-  --background: #070b14;
-  --surface: #0c1424;
-  --surface-glass: rgba(7, 11, 20, 0.6);
+  /* Backgrounds & Surfaces (65% Trắng sáng & Kem ấm) */
+  --background: #ffffff;
+  --surface: #fffbf7;
+  --surface-glass: rgba(255, 251, 247, 0.88);
 
-  /* Brand & Accents */
-  --primary: #f5a524;
-  --primary-light: #ffc861;
-  --primary-foreground: #070b14;
+  /* Brand & Accents (25% Cam Khang Việt + 5% Đỏ Tín Hiệu) */
+  --primary: #f58633;
+  --primary-hover: #e07424;
+  --primary-foreground: #ffffff;
 
-  /* Typography */
-  --foreground: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-body: #cad5e2;
-  --text-muted: #90a1b9;
-  --text-subtle: #62748e;
+  --cta: #ec3237;
+  --cta-hover: #d1252a;
+  --cta-foreground: #ffffff;
+
+  /* Typography & Dark Surface (5% Than Chì Ấm) */
+  --foreground: #373334;
+  --text-secondary: #524d4e;
+  --text-muted: #6e6869;
+  --charcoal: #373334;
 
   /* Borders */
-  --border: rgba(255, 255, 255, 0.1);
-  --border-faint: rgba(255, 255, 255, 0.05);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  --border: rgba(55, 51, 52, 0.12);
+  --border-faint: rgba(55, 51, 52, 0.06);
+  --border-strong: rgba(55, 51, 52, 0.22);
 }
 
 @theme inline {
@@ -30,14 +33,17 @@
   --color-surface-glass: var(--surface-glass);
 
   --color-primary: var(--primary);
-  --color-primary-light: var(--primary-light);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
 
   --color-foreground: var(--foreground);
   --color-secondary-text: var(--text-secondary);
-  --color-body: var(--text-body);
   --color-muted: var(--text-muted);
-  --color-subtle: var(--text-subtle);
+  --color-charcoal: var(--charcoal);
 
   --color-border: var(--border);
   --color-border-faint: var(--border-faint);

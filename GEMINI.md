@@ -48,8 +48,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - **SEO & Core Web Vitals:**
   - Ưu tiên **Server Components**; chỉ dùng `'use client'` khi thực sự cần tương tác (bộ lọc dự án, menu mobile, v.v.).
-  - Dùng `next/image` với `sizes`, `priority` cho ảnh Hero (LCP), và giữ đúng tỷ lệ khung hình để tránh CLS.
+  - Dùng `next/image` với `sizes`, `preload` cho ảnh Hero (LCP — thay cho `priority` đã deprecated ở Next.js 16), và giữ đúng tỷ lệ khung hình để tránh CLS.
   - Cấu hình đầy đủ `metadata`, OpenGraph, `sitemap.ts`, `robots.ts` và Semantic HTML (`h1` duy nhất cho tiêu đề chính).
 - **Code Conventions:**
   - Tách dữ liệu mock/JSON ra thư mục `data/` hoặc `lib/data/` để dễ thay thế bằng CMS sau này.
   - Không hardcode thông tin liên hệ rải rác; gom vào một file cấu hình chung (ví dụ `lib/constants.ts`).
+
+## 5. Bảng Quy tắc & Công cụ Cưỡng chế (Trust Pyramid)
+
+Mọi thay đổi trước khi báo hoàn thành phải vượt qua `pnpm check` (`tsc --noEmit` + `eslint`).
+
+| Quy tắc / Chuẩn chất lượng | Công cụ cưỡng chế |
+| :--- | :--- |
+| TypeScript strict, kiểm tra `undefined` khi index mảng/object | `tsconfig.json` (`strict`, `noUncheckedIndexedAccess`) |
+| Cấm `any`, API deprecated, `console.log`, ép `import type` | `eslint.config.mjs` (`@typescript-eslint/*`, `no-console`) |
+| Class Tailwind hợp lệ, không dùng class deprecated/sai tên | `eslint.config.mjs` (`better-tailwindcss/*`) |
+| Bắt buộc dùng `next/image` thay cho thẻ `<img>` | `eslint.config.mjs` (`@next/next/no-img-element`) |
+| Tránh lạm dụng `useEffect` trong product code | `eslint.config.mjs` (`no-restricted-syntax`) |
+| Hiển thị thực tế, LCP/CLS và responsive | Kiểm chứng trực tiếp trên trình duyệt / Chrome DevTools |
