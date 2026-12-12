@@ -21,10 +21,10 @@ export function HeroSection() {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Cột trái: Headline + 2 CTA */}
         <div className="flex flex-col items-start gap-6 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-background px-3.5 py-1.5 text-xs font-bold tracking-wider text-primary uppercase shadow-xs">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-background px-3.5 py-1.5 text-xs font-bold tracking-wider text-primary uppercase shadow-xs">
             <span className="size-2 rounded-full bg-primary" />
             <span>Từ năm 2009 • Xưởng gốc Bình Tân</span>
-          </div>
+          </div> */}
 
           <h1 className="text-3xl/tight font-black tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             Thiết kế &amp; Thi công{" "}
