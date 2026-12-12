@@ -1,0 +1,28 @@
+# GEMINI.md — Dự án Website Khang Việt (`khang-viet`)
+
+## 1. Tổng quan dự án
+- **Đơn vị:** Công ty TNHH Thiết Kế Quảng Cáo Trang Trí Nội Thất Khang Việt (`KHANGVIETDESIGN CO., LTD`)
+- **Mục tiêu:** Website giới thiệu doanh nghiệp (Landing Page + Blog/Tin tức) hướng tới đối tác B2B — rực rỡ về thị giác, ấn tượng về quy mô, nhanh gọn để ra quyết định liên hệ ngay (Zalo / Hotline).
+- **Ngôn ngữ hiển thị:** Chỉ Tiếng Việt (tối ưu SEO tiếng Việt).
+- **Kịch bản nội dung & UI/UX chi tiết:** Xem tại `kich-ban-web.md` ở thư mục gốc trước khi thiết kế hoặc viết nội dung cho bất kỳ khối/trang nào.
+
+## 2. Tech Stack & Công cụ
+- **Framework:** Next.js (App Router) + TypeScript (strict)
+- **Styling & UI:** Tailwind CSS + `shadcn/ui` + `lucide-react`
+- **Package Manager:** `pnpm`
+- **Dữ liệu / Nội dung:** Tạm dùng mock data / JSON (chưa chốt CMS)
+- **Deploy:** Vercel
+
+## 3. Định hướng Giao diện & Thương hiệu
+- **Tông màu chủ đạo:** Nền **Đen tuyền** làm nền để làm nổi bật sắc **Cam rực** và **Vàng ánh kim** (mô phỏng hiệu ứng đèn LED bảng hiệu về đêm).
+- **Cấu trúc Landing Page:** Gói gọn trong **5 khối thông tin** (Hero, Đối tác tiêu biểu, Năng lực & Xưởng, Công trình thực tế, Cam kết & Liên hệ), nhịp đọc nhanh.
+- **Tỷ lệ ảnh chuẩn:** Hero (`16:9` / `21:9`), Lưới công trình (`4:3` / `3:2`), Mặt dựng cao tầng (`3:4` / `4:5`), Thẻ năng lực xưởng (`1:1`).
+
+## 4. Quy tắc Kỹ thuật & Chất lượng
+- **SEO & Core Web Vitals:**
+  - Ưu tiên **Server Components**; chỉ dùng `'use client'` khi thực sự cần tương tác (bộ lọc dự án, menu mobile, v.v.).
+  - Dùng `next/image` với `sizes`, `priority` cho ảnh Hero (LCP), và giữ đúng tỷ lệ khung hình để tránh CLS.
+  - Cấu hình đầy đủ `metadata`, OpenGraph, `sitemap.ts`, `robots.ts` và Semantic HTML (`h1` duy nhất cho tiêu đề chính).
+- **Code Conventions:**
+  - Tách dữ liệu mock/JSON ra thư mục `data/` hoặc `lib/data/` để dễ thay thế bằng CMS sau này.
+  - Không hardcode thông tin liên hệ rải rác; gom vào một file cấu hình chung (ví dụ `lib/constants.ts`).
