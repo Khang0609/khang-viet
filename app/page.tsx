@@ -1,8 +1,11 @@
+import { CtaFooterSection } from "@/components/CtaFooterSection";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { PartnersStatsSection } from "@/components/PartnersStatsSection";
+import { ProcessLegalSection } from "@/components/ProcessLegalSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { WorkshopSection } from "@/components/WorkshopSection";
 
 export default function Home() {
   return (
@@ -13,6 +16,9 @@ export default function Home() {
         <PartnersStatsSection />
         <ServicesSection />
         <ProjectsSection />
+        <WorkshopSection />
+        <ProcessLegalSection />
+        <CtaFooterSection />
       </main>
     </div>
   );

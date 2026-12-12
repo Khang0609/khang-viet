@@ -20,7 +20,7 @@ export function ServicesSection() {
             Năng lực thi công trọn gói
           </p>
           <h2 className="mt-2 text-2xl/tight font-black tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            4 Mũi Nhọn Chuyên Môn Tại Xưởng
+            4 mũi nhọn chuyên môn tại xưởng
           </h2>
         </div>
 

@@ -27,7 +27,7 @@ export function ProjectsSection() {
               Công trình thực tế
             </p>
             <h2 className="mt-2 text-2xl/tight font-black tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-              Thư Viện Dự Án Đã Thi Công
+              Thư viện dự án đã thi công
             </h2>
           </div>
 
@@ -75,10 +75,10 @@ export function ProjectsSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-80 transition-opacity group-hover:opacity-95"
+                  className="absolute inset-0 bg-linear-to-t from-charcoal/95 via-charcoal/45 to-transparent opacity-85 transition-opacity group-hover:opacity-95"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <p className="text-xs font-semibold text-primary">
+                  <p className="text-xs font-semibold text-amber-300">
                     {project.scope}
                   </p>
                   <h3 className="mt-1 text-lg font-bold">{project.title}</h3>

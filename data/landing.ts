@@ -54,7 +54,7 @@ export const PARTNER_LOGOS: readonly string[] = [
 export const KEY_STATS: readonly HeroStat[] = [
   { value: "17+ Năm", label: "Từ 2009", sublabel: "Kinh nghiệm thực chiến" },
   { value: "30+ Nhân Sự", label: "4 tổ thi công", sublabel: "Chuyên biệt tại xưởng" },
-  { value: "Toàn Quốc", label: "TP.HCM – Nghệ An", sublabel: "Thi công xuyên tỉnh" },
+  { value: "Toàn Quốc", label: "TP.HCM đến Nghệ An", sublabel: "Thi công xuyên tỉnh" },
   { value: "100% Trực Tiếp", label: "Xưởng gốc", sublabel: "Không qua trung gian" },
 ] as const;
 
@@ -76,7 +76,7 @@ export const SERVICE_PILLARS: readonly ServicePillar[] = [
     highlights: [
       "Đồng bộ nhận diện chi nhánh toàn quốc",
       "Cổng chào, biển chỉ dẫn nội khu TTTM",
-      "Đáp ứng nghiêm ngặt quy chuẩn B2B",
+      "Đáp ứng quy chuẩn kỹ thuật B2B",
     ],
   },
   {
@@ -91,12 +91,12 @@ export const SERVICE_PILLARS: readonly ServicePillar[] = [
   },
   {
     id: "event-print",
-    title: "Tiểu cảnh sự kiện & In ấn – Vẽ tường",
+    title: "Tiểu cảnh sự kiện, in ấn và vẽ tường",
     iconName: "Palette",
     highlights: [
       "Trang trí Tết, lễ hội trung tâm thương mại",
-      "Tranh tường mỹ thuật chuyên nghiệp",
-      "In ấn kỹ thuật số khổ lớn sắc nét",
+      "Tranh tường mỹ thuật theo yêu cầu",
+      "In kỹ thuật số khổ lớn",
     ],
   },
 ] as const;
@@ -173,7 +173,7 @@ export const WORKSHOP_ADVANTAGES: readonly WorkshopAdvantage[] = [
     id: "mall-standard",
     title: "Chuẩn kỹ thuật TTTM",
     description:
-      "Đội ngũ thiết kế kiến trúc – kết cấu – điện chịu lực đảm bảo an toàn tuyệt đối cho công trình lớn.",
+      "Đội ngũ thiết kế kiến trúc, kết cấu và điện chịu lực đảm bảo an toàn cho công trình lớn.",
   },
   {
     id: "on-time",

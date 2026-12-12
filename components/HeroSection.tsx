@@ -27,15 +27,15 @@ export function HeroSection() {
           </div> */}
 
           <h1 className="text-3xl/tight font-black tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Thiết kế &amp; Thi công{" "}
-            <span className="text-primary">Bảng hiệu – Nội thất</span> trọn gói
-            cho Chuỗi &amp; Doanh nghiệp
+            Thiết kế và thi công{" "}
+            <span className="text-primary">bảng hiệu, nội thất</span> trọn gói
+            cho chuỗi và doanh nghiệp
           </h1>
 
           <p className="max-w-xl text-base/relaxed text-secondary-text sm:text-lg">
-            Sản xuất trực tiếp tại xưởng với 4 tổ thợ chuyên biệt và đội ngũ kỹ
-            sư kết cấu. Cam kết chuẩn kỹ thuật trung tâm thương mại, đúng tiến
-            độ và giá gốc tận xưởng.
+            Sản xuất trực tiếp tại xưởng Bình Tân với 4 tổ thợ chuyên biệt và
+            đội ngũ kỹ sư kết cấu. Thi công đúng chuẩn trung tâm thương mại,
+            đúng tiến độ và giá gốc tại xưởng.
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
