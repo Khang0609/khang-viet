@@ -1,5 +1,3 @@
-# GEMINI.md — Dự án Website Khang Việt (`khang-viet`)
-
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
@@ -17,6 +15,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Dự án Website Khang Việt (`khang-viet`)
 
 ## 1. Tổng quan dự án
 
@@ -58,11 +58,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Mọi thay đổi trước khi báo hoàn thành phải vượt qua `pnpm check` (`tsc --noEmit` + `eslint`).
 
-| Quy tắc / Chuẩn chất lượng | Công cụ cưỡng chế |
-| :--- | :--- |
-| TypeScript strict, kiểm tra `undefined` khi index mảng/object | `tsconfig.json` (`strict`, `noUncheckedIndexedAccess`) |
-| Cấm `any`, API deprecated, `console.log`, ép `import type` | `eslint.config.mjs` (`@typescript-eslint/*`, `no-console`) |
-| Class Tailwind hợp lệ, không dùng class deprecated/sai tên | `eslint.config.mjs` (`better-tailwindcss/*`) |
-| Bắt buộc dùng `next/image` thay cho thẻ `<img>` | `eslint.config.mjs` (`@next/next/no-img-element`) |
-| Tránh lạm dụng `useEffect` trong product code | `eslint.config.mjs` (`no-restricted-syntax`) |
-| Hiển thị thực tế, LCP/CLS và responsive | Kiểm chứng trực tiếp trên trình duyệt / Chrome DevTools |
+| Quy tắc / Chuẩn chất lượng                                    | Công cụ cưỡng chế                                          |
+| :------------------------------------------------------------ | :--------------------------------------------------------- |
+| TypeScript strict, kiểm tra `undefined` khi index mảng/object | `tsconfig.json` (`strict`, `noUncheckedIndexedAccess`)     |
+| Cấm `any`, API deprecated, `console.log`, ép `import type`    | `eslint.config.mjs` (`@typescript-eslint/*`, `no-console`) |
+| Class Tailwind hợp lệ, không dùng class deprecated/sai tên    | `eslint.config.mjs` (`better-tailwindcss/*`)               |
+| Bắt buộc dùng `next/image` thay cho thẻ `<img>`               | `eslint.config.mjs` (`@next/next/no-img-element`)          |
+| Tránh lạm dụng `useEffect` trong product code                 | `eslint.config.mjs` (`no-restricted-syntax`)               |
+| Hiển thị thực tế, LCP/CLS và responsive                       | Kiểm chứng trực tiếp trên trình duyệt / Chrome DevTools    |
