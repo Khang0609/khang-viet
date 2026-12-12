@@ -1,12 +1,32 @@
 # GEMINI.md — Dự án Website Khang Việt (`khang-viet`)
 
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
 ## 1. Tổng quan dự án
+
 - **Đơn vị:** Công ty TNHH Thiết Kế Quảng Cáo Trang Trí Nội Thất Khang Việt (`KHANGVIETDESIGN CO., LTD`)
 - **Mục tiêu:** Website giới thiệu doanh nghiệp (Landing Page + Blog/Tin tức) hướng tới đối tác B2B — rực rỡ về thị giác, ấn tượng về quy mô, nhanh gọn để ra quyết định liên hệ ngay (Zalo / Hotline).
 - **Ngôn ngữ hiển thị:** Chỉ Tiếng Việt (tối ưu SEO tiếng Việt).
-- **Kịch bản nội dung & UI/UX chi tiết:** Xem tại `kich-ban-web.md` ở thư mục gốc trước khi thiết kế hoặc viết nội dung cho bất kỳ khối/trang nào.
+- **Kịch bản nội dung & UI/UX chi tiết:** Xem tại `docs/kich-ban-web.md` trước khi thiết kế hoặc viết nội dung cho bất kỳ khối/trang nào.
 
 ## 2. Tech Stack & Công cụ
+
 - **Framework:** Next.js (App Router) + TypeScript (strict)
 - **Styling & UI:** Tailwind CSS + `shadcn/ui` + `lucide-react`
 - **Package Manager:** `pnpm`
@@ -14,11 +34,18 @@
 - **Deploy:** Vercel
 
 ## 3. Định hướng Giao diện & Thương hiệu
-- **Tông màu chủ đạo:** Nền **Đen tuyền** làm nền để làm nổi bật sắc **Cam rực** và **Vàng ánh kim** (mô phỏng hiệu ứng đèn LED bảng hiệu về đêm).
+
+- **Tông màu chủ đạo (theo Figma):**
+  - Nền chính (`--background`): `#070b14` (Midnight Navy-Black)
+  - Nền khối xen kẽ / Card (`--surface`): `#0c1424` (Dark Slate Navy)
+  - Màu nhấn thương hiệu (`--primary`): `#f5a524` → `#ffc861` (Vàng hổ phách / Amber Gold)
+  - Các biến màu được khai báo tập trung tại `app/globals.css` (`:root` + `@theme inline`).
+- **Font chữ:** `Be Vietnam Pro` (tối ưu hiển thị tiếng Việt).
 - **Cấu trúc Landing Page:** Gói gọn trong **5 khối thông tin** (Hero, Đối tác tiêu biểu, Năng lực & Xưởng, Công trình thực tế, Cam kết & Liên hệ), nhịp đọc nhanh.
 - **Tỷ lệ ảnh chuẩn:** Hero (`16:9` / `21:9`), Lưới công trình (`4:3` / `3:2`), Mặt dựng cao tầng (`3:4` / `4:5`), Thẻ năng lực xưởng (`1:1`).
 
 ## 4. Quy tắc Kỹ thuật & Chất lượng
+
 - **SEO & Core Web Vitals:**
   - Ưu tiên **Server Components**; chỉ dùng `'use client'` khi thực sự cần tương tác (bộ lọc dự án, menu mobile, v.v.).
   - Dùng `next/image` với `sizes`, `priority` cho ảnh Hero (LCP), và giữ đúng tỷ lệ khung hình để tránh CLS.
