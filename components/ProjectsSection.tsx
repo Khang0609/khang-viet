@@ -27,7 +27,7 @@ export function ProjectsSection() {
               Công trình thực tế
             </p>
             <h2 className="mt-2 text-2xl/tight font-black tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-              Thư viện dự án đã thi công
+              Dự án đã thi công
             </h2>
           </div>
 

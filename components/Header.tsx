@@ -18,7 +18,7 @@ export function Header() {
           className="flex shrink-0 items-center focus:outline-none"
           aria-label={COMPANY_INFO.shortName}
         >
-          <BrandLogo className="h-10 w-auto sm:h-11" priority />
+          <BrandLogo className="h-8 w-auto sm:h-11" priority />
         </a>
 
         <nav
@@ -39,9 +39,9 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href={COMPANY_INFO.hotlineHref}
-            className="inline-flex items-center gap-2 rounded-full bg-cta px-4 py-2 text-sm font-bold text-cta-foreground shadow-sm transition-colors hover:bg-cta-hover"
+            className="inline-flex items-center gap-1.5 rounded-full bg-cta px-3 py-2 text-xs font-bold whitespace-nowrap text-cta-foreground shadow-sm transition-colors hover:bg-cta-hover sm:gap-2 sm:px-4 sm:text-sm"
           >
-            <Phone className="size-4" aria-hidden="true" />
+            <Phone className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
             <span>{COMPANY_INFO.hotlineDisplay}</span>
           </a>
         </div>

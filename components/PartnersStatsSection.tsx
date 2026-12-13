@@ -57,20 +57,31 @@ export function PartnersStatsSection() {
       {/* Tầng 2: Thanh ngang Cam rực rỡ toàn màn hình với 4 chỉ số */}
       <div className="bg-primary py-10 text-primary-foreground sm:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {KEY_STATS.map((stat) => (
-            <div
-              key={stat.value}
-              className="flex flex-col items-center text-center lg:items-start lg:text-left"
-            >
-              <span className="text-3xl font-black tracking-tight sm:text-4xl">
-                {stat.value}
-              </span>
-              <span className="mt-1 text-base font-bold">{stat.label}</span>
-              <span className="mt-0.5 text-xs text-primary-foreground/85">
-                {stat.sublabel}
-              </span>
-            </div>
-          ))}
+          {KEY_STATS.map((stat) => {
+            const spaceIndex = stat.value.indexOf(" ");
+            const lead =
+              spaceIndex > 0 ? stat.value.slice(0, spaceIndex) : stat.value;
+            const tail =
+              spaceIndex > 0 ? stat.value.slice(spaceIndex + 1) : null;
+
+            return (
+              <div
+                key={stat.value}
+                className="flex flex-col items-center text-center lg:items-start lg:text-left"
+              >
+                <span className="text-3xl font-black tracking-tight sm:text-4xl">
+                  {lead}
+                  {tail ? (
+                    <span className="block sm:inline"> {tail}</span>
+                  ) : null}
+                </span>
+                <span className="mt-1 text-base font-bold">{stat.label}</span>
+                <span className="mt-0.5 text-xs text-primary-foreground/85">
+                  {stat.sublabel}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
