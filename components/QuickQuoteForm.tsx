@@ -1,21 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/constants";
 
 export function QuickQuoteForm() {
   const [phone, setPhone] = useState("");
   const [scope, setScope] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">(
+    "idle",
+  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!phone.trim() || !scope.trim()) return;
-    setSubmitted(true);
+    if (!phone.trim() || !scope.trim() || status === "submitting") return;
+
+    setStatus("submitting");
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, scope, website }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setErrorMessage(
+          data?.error ??
+            `Gửi chưa thành công. Bạn vui lòng gọi trực tiếp ${COMPANY_INFO.hotlineDisplay}.`,
+        );
+        setStatus("idle");
+        return;
+      }
+
+      setStatus("success");
+    } catch {
+      setErrorMessage(
+        `Lỗi kết nối. Bạn vui lòng gọi trực tiếp ${COMPANY_INFO.hotlineDisplay}.`,
+      );
+      setStatus("idle");
+    }
   }
 
-  if (submitted) {
+  if (status === "success") {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-6 text-center text-foreground shadow-lg">
         <CheckCircle2 className="size-10 text-primary" aria-hidden="true" />
@@ -45,6 +78,19 @@ export function QuickQuoteForm() {
       <p className="text-sm font-bold text-foreground">
         Nhận báo giá nhanh trong 15 phút
       </p>
+
+      {/* Trường ẩn chống spam (honeypot) */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        className="hidden"
+        aria-hidden="true"
+      />
+
       <input
         type="tel"
         required
@@ -63,12 +109,26 @@ export function QuickQuoteForm() {
         aria-label="Hạng mục cần làm"
         className="w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none"
       />
+
+      {errorMessage ? (
+        <p role="alert" className="text-xs font-medium text-cta">
+          {errorMessage}
+        </p>
+      ) : null}
+
       <button
         type="submit"
-        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-bold text-cta-foreground transition-colors hover:bg-cta-hover"
+        disabled={status === "submitting"}
+        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-bold text-cta-foreground transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-70"
       >
-        <Send className="size-4" aria-hidden="true" />
-        <span>Gửi yêu cầu báo giá</span>
+        {status === "submitting" ? (
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <Send className="size-4" aria-hidden="true" />
+        )}
+        <span>
+          {status === "submitting" ? "Đang gửi..." : "Gửi yêu cầu báo giá"}
+        </span>
       </button>
     </form>
   );
